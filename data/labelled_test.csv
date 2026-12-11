@@ -1,0 +1,21 @@
+ticket_text,category,priority,sentiment,team
+"Charged twice for my monthly subscription, please reverse one payment urgently.",Billing,P2,Frustrated,Payments team
+My app crashes every time I open the settings page.,Bug report,P3,Negative,Technical support
+I forgot my password and cannot sign in to my account.,Account,P2,Negative,Account team
+I placed order 8821 but received the wrong product.,Order,P2,Negative,Order support
+My delivery is three days late and tracking has not updated.,Delivery,P2,Frustrated,Delivery team
+I want a refund for the item I returned last week.,Refund,P3,Neutral,Payments team
+Can you explain the features included in my plan?,Other,P4,Neutral,General support
+My invoice shows an amount different from the checkout price.,Billing,P2,Negative,Payments team
+The website shows error 500 when I try to save my profile.,Bug report,P3,Negative,Technical support
+My account is locked after several login attempts.,Account,P2,Frustrated,Account team
+Please cancel my order before it ships.,Order,P3,Neutral,Order support
+The courier marked my package delivered but I did not receive it.,Delivery,P2,Frustrated,Delivery team
+I was charged for a subscription I cancelled.,Billing,P2,Frustrated,Payments team
+The mobile app freezes when I tap the payment button.,Bug report,P2,Negative,Technical support
+I need to update the email address on my account.,Account,P4,Neutral,Account team
+My order arrived damaged and I need a replacement.,Order,P2,Negative,Order support
+Please refund the duplicate transaction on my card today.,Refund,P2,Frustrated,Payments team
+I cannot reset my password because the email never arrives.,Account,P2,Negative,Account team
+The tracking page says shipment delayed with no estimated date.,Delivery,P3,Negative,Delivery team
+I received an invoice but do not recognise this purchase.,Billing,P1,Frustrated,Payments team

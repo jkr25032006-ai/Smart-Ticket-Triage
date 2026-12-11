@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ticket Triage Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">T</span><div><strong>Ticket Triage</strong><small>AI support operations</small></div></div><span id="mode" class="mode">Checking mode…</span></header>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">SUPPORT WORKSPACE</p><h1>Resolve customer issues<br><em>with more clarity.</em></h1><p class="sub">Classify, prioritize and route incoming support tickets in seconds.</p></div><div class="hero-icon">✳</div></section>
+  <section class="panel input-panel">
+    <div class="section-head"><div><h2>New ticket</h2><p>Paste one customer message or upload a CSV batch.</p></div><button class="ghost" id="sampleBtn">Load sample</button></div>
+    <label for="ticketText">Ticket message</label><textarea id="ticketText" maxlength="4000" placeholder="Example: I was charged twice for my March subscription. Please refund one payment."></textarea>
+    <div class="actions"><button id="triageBtn" class="primary">✦ Triage ticket</button><span class="muted">or upload CSV</span><input id="csvFile" type="file" accept=".csv"><button id="uploadBtn" class="secondary">Upload & triage</button></div>
+    <p class="hint">CSV needs a <code>ticket_text</code>, <code>body</code>, or <code>text</code> column.</p><div id="notice" role="status"></div>
+  </section>
+  <section id="latest" class="panel latest hidden"><div class="section-head"><div><p class="eyebrow">LATEST RESULT</p><h2>Ticket triaged</h2></div><span class="pill" id="ticketId"></span></div><div class="result-grid" id="resultGrid"></div><div class="reply-box"><div class="section-head"><h3>Suggested first reply</h3><button id="copyBtn" class="ghost">Copy reply</button></div><p id="replyText"></p></div></section>
+  <section class="stats-grid"><div class="stat panel"><span>Total tickets</span><strong id="totalCount">0</strong><small>Saved in this workspace</small></div><div class="stat panel"><span>Urgent tickets</span><strong id="urgentCount">0</strong><small>P1 + P2 priority</small></div><div class="stat panel"><span>Categories</span><strong id="categoryCount">0</strong><small>Distinct issue types</small></div></section>
+  <section class="dashboard-grid"><div class="panel"><div class="section-head"><div><h2>Ticket volume</h2><p>Tickets grouped by category</p></div></div><canvas id="categoryChart" height="220"></canvas></div><div class="panel"><div class="section-head"><div><h2>Urgency mix</h2><p>Priority distribution</p></div></div><canvas id="priorityChart" height="220"></canvas></div></section>
+  <section class="panel"><div class="section-head"><div><h2>Ticket queue</h2><p>Filter and review recent classifications.</p></div><button class="ghost" id="refreshBtn">Refresh</button></div>
+    <div class="filters"><select id="filterCategory"><option value="">All categories</option></select><select id="filterPriority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select><select id="filterTeam"><option value="">All teams</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Team</th></tr></thead><tbody id="ticketRows"><tr><td colspan="5" class="empty">No tickets yet. Try a sample ticket.</td></tr></tbody></table></div>
+  </section>
+  <section class="panel evaluation"><div><h2>Model evaluation</h2><p>Compare predictions with the 20 hand-labelled examples in the test set.</p></div><button id="evaluateBtn" class="secondary">Run 20-ticket evaluation</button><div id="evaluationResult"></div></section>
+  <footer>Customer Support Ticket Triage · Academic project prototype</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
